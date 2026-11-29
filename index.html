@@ -72,26 +72,33 @@
 
 
 <script>
-
 (function () {
+    const root = document.documentElement;
+    let theme = "light";
+    try {
+        const saved = localStorage.getItem("anit-theme");
+        if (saved === "dark" || saved === "light") theme = saved;
+    } catch (error) { /* Theme still works without storage. */ }
+    root.setAttribute("data-theme", theme);
 
-    const theme =
-        localStorage.getItem(
-            "anit-theme"
-        );
-
-    if (theme) {
-
-        document.documentElement
-            .setAttribute(
-                "data-theme",
-                theme
-            );
-
-    }
-
+    document.addEventListener("DOMContentLoaded", function () {
+        const button = document.getElementById("themeToggle");
+        if (!button) return;
+        function updateButton() {
+            const dark = root.getAttribute("data-theme") === "dark";
+            button.textContent = dark ? "☀ Light" : "☾ Dark";
+            button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+            button.setAttribute("aria-pressed", String(dark));
+        }
+        updateButton();
+        button.addEventListener("click", function () {
+            const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            updateButton();
+            try { localStorage.setItem("anit-theme", next); } catch (error) {}
+        });
+    });
 })();
-
 </script>
 
 
@@ -155,6 +162,9 @@
 ========================================================= */
 
 html[data-theme="dark"] {
+
+    color-scheme: dark;
+    --accent-dark: #83d0e5;
 
     --page: #101820;
     --surface: #151f28;
@@ -8302,62 +8312,6 @@ filterButtons
                         filterPublications();
 
                     }
-                );
-
-        }
-    );
-
-
-/* =========================================================
-   THEME
-========================================================= */
-
-const themeToggle =
-    document.getElementById(
-        "themeToggle"
-    );
-
-
-themeToggle
-    .addEventListener(
-        "click",
-        function () {
-
-            const current =
-
-                document
-                    .documentElement
-                    .getAttribute(
-                        "data-theme"
-                    );
-
-
-            const next =
-
-                current ===
-                "dark"
-
-                ?
-
-                "light"
-
-                :
-
-                "dark";
-
-
-            document
-                .documentElement
-                .setAttribute(
-                    "data-theme",
-                    next
-                );
-
-
-            localStorage
-                .setItem(
-                    "anit-theme",
-                    next
                 );
 
         }
