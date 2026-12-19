@@ -1,26 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -2131,14 +2108,61 @@ section {
 }
 
 
-/* Geometric hero — responsive, self-contained */
-.hero { background: radial-gradient(ellipse at 100% 5%, #087c83 0%, transparent 55%), linear-gradient(130deg,#07182d 0%,#09273e 55%,#073746 100%); }
+/* Polygonal grid hero — responsive light and dark themes */
+.hero {
+    --hero-ink: #1e3b53;
+    --hero-secondary: #3a536b;
+    --hero-muted: #536e85;
+    --hero-accent: #316c8a;
+    --hero-grid: rgba(101,134,167,.15);
+    --hero-shape: #81a7c1;
+    --hero-shape-alt: #9eafc7;
+    color: var(--hero-ink);
+    background-image:
+        linear-gradient(to right, var(--hero-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px),
+        linear-gradient(135deg,#fcfdff,#e2edf5);
+    background-size: 42px 42px, 42px 42px, 100% 100%;
+    isolation: isolate;
+}
+html[data-theme="dark"] .hero {
+    --hero-ink: #edf6fa;
+    --hero-secondary: #c9dce7;
+    --hero-muted: #a8c1d3;
+    --hero-accent: #9bd3e9;
+    --hero-grid: rgba(139,185,211,.10);
+    --hero-shape: #74abc9;
+    --hero-shape-alt: #92a9c9;
+    background-image:
+        linear-gradient(to right, var(--hero-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--hero-grid) 1px, transparent 1px),
+        linear-gradient(135deg,#081725,#123449);
+}
 .hero::before, .hero::after { display:none; }
 .hero-geometry { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+.hero-poly { fill:var(--hero-shape); fill-opacity:.13; stroke:var(--hero-shape); stroke-opacity:.68; stroke-width:1; vector-effect:non-scaling-stroke; }
+.hero-poly-1 { fill:var(--hero-shape-alt); stroke:var(--hero-shape-alt); fill-opacity:.09; }
+.hero-poly-2 { fill-opacity:.045; }
+html[data-theme="dark"] .hero-poly { stroke-opacity:.36; fill-opacity:.09; }
 .hero-content { z-index:2; }
-.hero h1 { font-size:clamp(42px,6vw,72px); }
+.hero h1 { color:var(--hero-ink); font-size:clamp(42px,6vw,72px); }
+.hero .visitor-greeting { color:var(--hero-accent); margin-bottom:19px; }
+.hero .greeting-cursor { background:var(--hero-accent); }
+.hero-quote { border-color:var(--hero-accent); }
+.hero-quote blockquote { color:var(--hero-secondary); }
+.hero-quote cite { color:var(--hero-muted); }
+.hero .button-primary { color:#fff; background:#316c8a; }
+.hero .button-primary:hover { color:#fff; background:#24536c; }
+.hero .button-ghost { color:var(--hero-ink); border-color:var(--hero-accent); background:transparent; }
+.hero .button-ghost:hover { color:var(--hero-ink); background:rgba(128,160,185,.13); }
+html[data-theme="dark"] .hero .button-primary { background:#9bd3e9; color:#102b3e; }
+html[data-theme="dark"] .hero .button-primary:hover { background:#b8e2f2; color:#102b3e; }
 .research-row { grid-template-columns:1fr; padding:18px 0; }
-@media(max-width:680px){ .hero h1 { font-size:clamp(38px,9vw,53px); } .hero-geometry { opacity:.65; } }
+@media(max-width:680px) {
+    .hero h1 { font-size:clamp(38px,9vw,53px); }
+    .hero-geometry { opacity:.65; }
+    .hero { background-size:28px 28px,28px 28px,100% 100%; }
+}
 
 </style>
 
@@ -2371,10 +2395,21 @@ Last updated November 2026
 >
 
 
-<svg class="hero-geometry" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-<defs><pattern id="heroGrid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#65cbd7" stroke-opacity=".13"/><circle r="2" fill="#65cbd7" opacity=".22"/></pattern><linearGradient id="heroFacet" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0c456b" stop-opacity=".18"/><stop offset="1" stop-color="#36c9c4" stop-opacity=".31"/></linearGradient></defs>
-<rect x="530" width="670" height="900" fill="url(#heroGrid)"/>
-<g stroke="#61cbd6" stroke-opacity=".15" stroke-width="1"><path d="M190 0H1200V390Z" fill="#123c65" fill-opacity=".22"/><path d="M1200 30L570 290L1200 460Z" fill="url(#heroFacet)"/><path d="M1200 30L950 610L1200 460Z" fill="url(#heroFacet)"/><path d="M1200 460L340 900H1200Z" fill="#0b647c" fill-opacity=".23"/><path d="M0 900L510 690L370 900Z" fill="url(#heroFacet)"/><path d="M1200 460L950 800L1200 710Z" fill="url(#heroFacet)"/></g></svg>
+<svg class="hero-geometry" viewBox="0 0 680 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<polygon class="hero-poly hero-poly-0" points="151.82,23.75 102.25,53.82 72.18,4.25 121.75,-25.82"/>
+<polygon class="hero-poly hero-poly-1" points="335.30,63.84 293.08,74.28 270.10,37.35 298.12,4.08 338.41,20.45"/>
+<polygon class="hero-poly hero-poly-2" points="536.52,57.02 496.31,110.62 429.79,102.60 403.48,40.98 443.69,-12.62 510.21,-4.60"/>
+<polygon class="hero-poly hero-poly-0" points="721.29,118.10 674.95,163.77 609.90,163.29 564.23,116.95 564.71,51.90 611.05,6.23 676.10,6.71 721.77,53.05"/>
+<polygon class="hero-poly hero-poly-1" points="563.75,192.09 516.03,167.46 561.22,138.45"/>
+<polygon class="hero-poly hero-poly-2" points="482.89,249.70 448.85,264.98 415.67,247.90 408.35,211.31 432.39,182.77 469.69,183.77 492.16,213.56"/>
+<polygon class="hero-poly hero-poly-0" points="692.06,279.38 642.76,326.48 582.73,294.14 594.94,227.06 662.51,217.94"/>
+<polygon class="hero-poly hero-poly-1" points="561.22,364.88 537.69,387.78 504.94,390.19 478.31,370.99 470.24,339.16 484.53,309.60 514.47,296.13 546.07,305.06 564.53,332.21"/>
+<polygon class="hero-poly hero-poly-2" points="393.87,407.75 313.25,422.87 298.13,342.25 378.75,327.13"/>
+<polygon class="hero-poly hero-poly-0" points="146.92,407.73 111.17,448.20 58.25,437.47 41.08,386.27 76.83,345.80 129.75,356.53"/>
+<polygon class="hero-poly hero-poly-1" points="42.31,194.84 -6.41,212.21 -37.98,171.25 -8.78,128.56 40.85,143.14"/>
+<polygon class="hero-poly hero-poly-2" points="722.52,414.70 700.03,454.52 658.43,473.52 613.61,464.43 582.68,430.74 577.48,385.30 599.97,345.48 641.57,326.48 686.39,335.57 717.32,369.26"/>
+<polygon class="hero-poly hero-poly-0" points="400.50,116.40 375.60,126.50 365.50,101.60 390.40,91.50"/>
+</svg>
 <div class="content hero-content">
 
 
@@ -2390,9 +2425,7 @@ Last updated November 2026
 </div>
 
 
-<div class="hero-kicker">
-MATHEMATICS
-</div>
+
 
 
 <h1>
@@ -2422,12 +2455,7 @@ May They Forever Rule the World!”
 </div>
 
 
-<p class="hero-description">
 
-I am currently a Sabarmati Bridge Fellow
-at the Indian Institute of Technology Gandhinagar.
-
-</p>
 
 
 <div class="hero-buttons">
@@ -3508,539 +3536,48 @@ const reducedMotion =
 ========================================================= */
 
 const greetingLanguages = [
-
-{
-language: "Mandarin Chinese",
-morning: "早上好",
-afternoon: "下午好",
-evening: "晚上好"
-},
-
-{
-language: "Spanish",
-morning: "Buenos días",
-afternoon: "Buenas tardes",
-evening: "Buenas noches"
-},
-
-{
-language: "English",
-morning: "Good morning",
-afternoon: "Good afternoon",
-evening: "Good evening"
-},
-
-{
-language: "Bengali",
-morning: "শুভ সকাল",
-afternoon: "শুভ অপরাহ্ন",
-evening: "শুভ সন্ধ্যা"
-},
-
-{
-language: "Hindi",
-morning: "सुप्रभात",
-afternoon: "नमस्कार",
-evening: "शुभ संध्या"
-},
-
-{
-language: "Portuguese",
-morning: "Bom dia",
-afternoon: "Boa tarde",
-evening: "Boa noite"
-},
-
-{
-language: "Russian",
-morning: "Доброе утро",
-afternoon: "Добрый день",
-evening: "Добрый вечер"
-},
-
-{
-language: "Japanese",
-morning: "おはようございます",
-afternoon: "こんにちは",
-evening: "こんばんは"
-},
-
-{
-language: "German",
-morning: "Guten Morgen",
-afternoon: "Guten Tag",
-evening: "Guten Abend"
-},
-
-{
-language: "Wu Chinese",
-morning: "早上好",
-afternoon: "下午好",
-evening: "晚上好"
-},
-
-{
-language: "Javanese",
-morning: "Sugeng enjing",
-afternoon: "Sugeng siang",
-evening: "Sugeng sonten"
-},
-
-{
-language: "Korean",
-morning: "좋은 아침입니다",
-afternoon: "안녕하세요",
-evening: "좋은 저녁입니다"
-},
-
-{
-language: "French",
-morning: "Bonjour",
-afternoon: "Bon après-midi",
-evening: "Bonsoir"
-},
-
-{
-language: "Vietnamese",
-morning: "Chào buổi sáng",
-afternoon: "Chào buổi chiều",
-evening: "Chào buổi tối"
-},
-
-{
-language: "Telugu",
-morning: "శుభోదయం",
-afternoon: "శుభ మధ్యాహ్నం",
-evening: "శుభ సాయంత్రం"
-},
-
-{
-language: "Cantonese",
-morning: "早晨",
-afternoon: "午安",
-evening: "晚上好"
-},
-
-{
-language: "Marathi",
-morning: "शुभ सकाळ",
-afternoon: "शुभ दुपार",
-evening: "शुभ संध्याकाळ"
-},
-
-{
-language: "Tamil",
-morning: "காலை வணக்கம்",
-afternoon: "மதிய வணக்கம்",
-evening: "மாலை வணக்கம்"
-},
-
-{
-language: "Turkish",
-morning: "Günaydın",
-afternoon: "İyi günler",
-evening: "İyi akşamlar"
-},
-
-{
-language: "Urdu",
-morning: "صبح بخیر",
-afternoon: "دوپہر بخیر",
-evening: "شام بخیر"
-},
-
-{
-language: "Min Nan Chinese",
-morning: "早安",
-afternoon: "午安",
-evening: "暗安"
-},
-
-{
-language: "Jinyu Chinese",
-morning: "早上好",
-afternoon: "下午好",
-evening: "晚上好"
-},
-
-{
-language: "Gujarati",
-morning: "સુપ્રભાત",
-afternoon: "શુભ બપોર",
-evening: "શુભ સાંજ"
-},
-
-{
-language: "Polish",
-morning: "Dzień dobry",
-afternoon: "Dzień dobry",
-evening: "Dobry wieczór"
-},
-
-{
-language: "Egyptian Arabic",
-morning: "صباح الخير",
-afternoon: "نهارك سعيد",
-evening: "مساء الخير"
-},
-
-{
-language: "Ukrainian",
-morning: "Доброго ранку",
-afternoon: "Добрий день",
-evening: "Добрий вечір"
-},
-
-{
-language: "Italian",
-morning: "Buongiorno",
-afternoon: "Buon pomeriggio",
-evening: "Buonasera"
-},
-
-{
-language: "Xiang Chinese",
-morning: "早上好",
-afternoon: "下午好",
-evening: "晚上好"
-},
-
-{
-language: "Malayalam",
-morning: "സുപ്രഭാതം",
-afternoon: "ശുഭ ഉച്ചതിരിഞ്ഞ്",
-evening: "ശുഭ സായാഹ്നം"
-},
-
-{
-language: "Hakka Chinese",
-morning: "早晨",
-afternoon: "午安",
-evening: "晚上好"
-},
-
-{
-language: "Kannada",
-morning: "ಶುಭೋದಯ",
-afternoon: "ಶುಭ ಮಧ್ಯಾಹ್ನ",
-evening: "ಶುಭ ಸಂಜೆ"
-},
-
-{
-language: "Odia",
-morning: "ଶୁଭ ସକାଳ",
-afternoon: "ଶୁଭ ଅପରାହ୍ନ",
-evening: "ଶୁଭ ସନ୍ଧ୍ୟା"
-},
-
-{
-language: "Western Punjabi",
-morning: "صبح بخیر",
-afternoon: "دوپہر بخیر",
-evening: "شام بخیر"
-},
-
-{
-language: "Sundanese",
-morning: "Wilujeng enjing",
-afternoon: "Wilujeng siang",
-evening: "Wilujeng sonten"
-},
-
-{
-language: "Eastern Punjabi",
-morning: "ਸ਼ੁਭ ਸਵੇਰ",
-afternoon: "ਸ਼ੁਭ ਦੁਪਹਿਰ",
-evening: "ਸ਼ੁਭ ਸ਼ਾਮ"
-},
-
-{
-language: "Romanian",
-morning: "Bună dimineața",
-afternoon: "Bună ziua",
-evening: "Bună seara"
-},
-
-{
-language: "Bhojpuri",
-morning: "सुप्रभात",
-afternoon: "शुभ दुपहरिया",
-evening: "शुभ साँझ"
-},
-
-{
-language: "South Azerbaijani",
-morning: "Sabahınız xeyir",
-afternoon: "Gününüz xeyir",
-evening: "Axşamınız xeyir"
-},
-
-{
-language: "Persian",
-morning: "صبح بخیر",
-afternoon: "ظهر بخیر",
-evening: "عصر بخیر"
-},
-
-{
-language: "Maithili",
-morning: "सुप्रभात",
-afternoon: "शुभ दुपहर",
-evening: "शुभ साँझ"
-},
-
-{
-language: "Hausa",
-morning: "Barka da safiya",
-afternoon: "Barka da rana",
-evening: "Barka da yamma"
-},
-
-{
-language: "Algerian Arabic",
-morning: "صباح الخير",
-afternoon: "نهارك مبروك",
-evening: "مساء الخير"
-},
-
-{
-language: "Burmese",
-morning: "မင်္ဂလာနံနက်ခင်းပါ",
-afternoon: "မင်္ဂလာနေ့လယ်ခင်းပါ",
-evening: "မင်္ဂလာညနေခင်းပါ"
-},
-
-{
-language: "Serbo-Croatian",
-morning: "Dobro jutro",
-afternoon: "Dobar dan",
-evening: "Dobro veče"
-},
-
-{
-language: "Gan Chinese",
-morning: "早上好",
-afternoon: "下午好",
-evening: "晚上好"
-},
-
-{
-language: "Awadhi",
-morning: "सुप्रभात",
-afternoon: "शुभ दुपहर",
-evening: "शुभ साँझ"
-},
-
-{
-language: "Thai",
-morning: "สวัสดีตอนเช้า",
-afternoon: "สวัสดีตอนบ่าย",
-evening: "สวัสดีตอนเย็น"
-},
-
-{
-language: "Dutch",
-morning: "Goedemorgen",
-afternoon: "Goedemiddag",
-evening: "Goedenavond"
-},
-
-{
-language: "Yoruba",
-morning: "Ẹ káàárọ̀",
-afternoon: "Ẹ káàsán",
-evening: "Ẹ káalẹ́"
-},
-
-{
-language: "Sindhi",
-morning: "صبح جو سلام",
-afternoon: "منجهند جو سلام",
-evening: "شام جو سلام"
-},
-
-{
-language: "Moroccan Arabic",
-morning: "صباح الخير",
-afternoon: "نهارك مبروك",
-evening: "مساء الخير"
-},
-
-{
-language: "Saidi Arabic",
-morning: "صباح الخير",
-afternoon: "نهارك سعيد",
-evening: "مساء الخير"
-},
-
-{
-language: "Northern Uzbek",
-morning: "Xayrli tong",
-afternoon: "Xayrli kun",
-evening: "Xayrli kech"
-},
-
-{
-language: "Malay",
-morning: "Selamat pagi",
-afternoon: "Selamat tengah hari",
-evening: "Selamat petang"
-},
-
-{
-language: "Amharic",
-morning: "እንደምን አደሩ",
-afternoon: "እንደምን ዋሉ",
-evening: "መልካም ምሽት"
-},
-
-{
-language: "Indonesian",
-morning: "Selamat pagi",
-afternoon: "Selamat siang",
-evening: "Selamat malam"
-},
-
-{
-language: "Igbo",
-morning: "Ụtụtụ ọma",
-afternoon: "Ehihie ọma",
-evening: "Mgbede ọma"
-},
-
-{
-language: "Tagalog",
-morning: "Magandang umaga",
-afternoon: "Magandang hapon",
-evening: "Magandang gabi"
-},
-
-{
-language: "Nepali",
-morning: "शुभ प्रभात",
-afternoon: "शुभ दिउँसो",
-evening: "शुभ साँझ"
-},
-
-{
-language: "Sudanese Arabic",
-morning: "صباح الخير",
-afternoon: "نهارك سعيد",
-evening: "مساء الخير"
-},
-
-{
-language: "Saraiki",
-morning: "صبح بخیر",
-afternoon: "دوپہر بخیر",
-evening: "شام بخیر"
-},
-
-{
-language: "Cebuano",
-morning: "Maayong buntag",
-afternoon: "Maayong hapon",
-evening: "Maayong gabii"
-},
-
-{
-language: "North Levantine Arabic",
-morning: "صباح الخير",
-afternoon: "نهارك سعيد",
-evening: "مسا الخير"
-},
-
-{
-language: "Northeastern Thai",
-morning: "สวัสดีตอนเช้า",
-afternoon: "สวัสดีตอนบ่าย",
-evening: "สวัสดีตอนเย็น"
-},
-
-{
-language: "Assamese",
-morning: "সুপ্ৰভাত",
-afternoon: "শুভ আবেলি",
-evening: "শুভ সন্ধিয়া"
-},
-
-{
-language: "Hungarian",
-morning: "Jó reggelt",
-afternoon: "Jó napot",
-evening: "Jó estét"
-},
-
-{
-language: "Chittagonian",
-morning: "শুভ সকাল",
-afternoon: "শুভ অপরাহ্ন",
-evening: "শুভ সন্ধ্যা"
-},
-
-{
-language: "Mesopotamian Arabic",
-morning: "صباح الخير",
-afternoon: "نهارك سعيد",
-evening: "مساء الخير"
-},
-
-{
-language: "Madurese",
-morning: "Salamet lagghu",
-afternoon: "Salamet siang",
-evening: "Salamet malem"
-},
-
-{
-language: "Sinhala",
-morning: "සුභ උදෑසනක්",
-afternoon: "සුභ දහවලක්",
-evening: "සුභ සන්ධ්‍යාවක්"
-},
-
-{
-language: "Haryanvi",
-morning: "सुप्रभात",
-afternoon: "शुभ दोपहर",
-evening: "शुभ संध्या"
-},
-
-{
-language: "Marwari",
-morning: "सुप्रभात",
-afternoon: "शुभ दोपहर",
-evening: "शुभ संध्या"
-},
-
-{
-language: "Czech",
-morning: "Dobré ráno",
-afternoon: "Dobré odpoledne",
-evening: "Dobrý večer"
-},
-
-{
-language: "Greek",
-morning: "Καλημέρα",
-afternoon: "Καλό απόγευμα",
-evening: "Καλησπέρα"
-},
-
-{
-language: "Magahi",
-morning: "सुप्रभात",
-afternoon: "शुभ दुपहर",
-evening: "शुभ साँझ"
-},
-
-{
-language: "Chhattisgarhi",
-morning: "सुप्रभात",
-afternoon: "शुभ दुपहर",
-evening: "शुभ संझा"
-}
-
+    {
+        "language": "English",
+        "morning": "Good morning",
+        "afternoon": "Good afternoon",
+        "evening": "Good evening"
+    },
+    {
+        "language": "Hindi",
+        "morning": "सुप्रभात",
+        "afternoon": "शुभ दोपहर",
+        "evening": "शुभ संध्या"
+    },
+    {
+        "language": "Mandarin Chinese",
+        "morning": "早上好",
+        "afternoon": "下午好",
+        "evening": "晚上好"
+    },
+    {
+        "language": "Spanish",
+        "morning": "Buenos días",
+        "afternoon": "Buenas tardes",
+        "evening": "Buenas noches"
+    },
+    {
+        "language": "French",
+        "morning": "Bonjour",
+        "afternoon": "Bonjour",
+        "evening": "Bonsoir"
+    },
+    {
+        "language": "German",
+        "morning": "Guten Morgen",
+        "afternoon": "Guten Tag",
+        "evening": "Guten Abend"
+    },
+    {
+        "language": "Arabic",
+        "morning": "صباح الخير",
+        "afternoon": "مساء الخير",
+        "evening": "مساء الخير"
+    }
 ];
 
 
@@ -4908,7 +4445,6 @@ document
 </body>
 
 </html>
-
 
 
 
