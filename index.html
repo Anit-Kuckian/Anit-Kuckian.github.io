@@ -1137,51 +1137,37 @@ section {
 }
 
 
+/* Stacked academic information cards */
 .about-details {
-
     display: grid;
-
-    grid-template-columns:
-        repeat(2,1fr);
-
-    gap:
-        0 28px;
-
+    grid-template-columns: minmax(0,1fr);
+    gap: 14px;
     margin-top: 27px;
-
 }
-
 
 .about-detail {
-
-    padding:
-        12px 0;
-
-    border-top:
-        1px solid
-        var(--border);
-
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
 }
-
 
 .about-detail small {
-
     display: block;
-
-    color:
-        var(--muted);
-
+    color: var(--muted);
     text-transform: uppercase;
-
-    font-size: 9px;
-
+    font-size: 11px;
+    font-weight: 600;
     letter-spacing: .1em;
-
+    margin-bottom: 7px;
 }
 
-
 .about-detail strong {
-    font-size: 14px;
+    display: block;
+    color: var(--heading);
+    font-size: clamp(17px,1.6vw,20px);
+    line-height: 1.45;
+    font-weight: 600;
 }
 
 
@@ -2507,11 +2493,6 @@ CV
 <div class="section-heading reveal">
 
 
-<div class="eyebrow">
-About
-</div>
-
-
 <h2>
 A little about me
 </h2>
@@ -2549,82 +2530,25 @@ A little about me
 
 
 <p class="about-text">
-
-I am currently a Sabarmati Bridge Fellow
-at the Indian Institute of Technology Gandhinagar.
-
-My recent work involves rational points
-over finite fields,
-Danielewski-type varieties,
-and questions connected with
-the Zariski Cancellation Problem.
-
+I am a PhD student in Mathematics at the Indian Institute of Technology Gandhinagar. My research interests include finite fields and their applications, coding theory, commutative algebra, and computational algebra.
 </p>
 
-
 <p class="about-text">
-
-Alongside this work,
-I am developing my research interests
-in finite fields and their applications,
-coding theory,
-and computational algebra.
-
+I particularly enjoy working with finite fields, where the elements are finite but the questions seem endless.
 </p>
 
 
 <div class="about-details">
 
+    <div class="about-detail">
+        <small>Current position</small>
+        <strong>PhD Student in Mathematics</strong>
+    </div>
 
-<div class="about-detail">
-
-<small>Current position</small>
-
-<strong>
-Sabarmati Bridge Fellow
-</strong>
-
-</div>
-
-
-<div class="about-detail">
-
-<small>Institution</small>
-
-<strong>
-IIT Gandhinagar
-</strong>
-
-</div>
-
-
-
-
-
-
-
-
-<div class="about-detail">
-
-<small>Degree</small>
-
-<strong>
-M.Sc. Mathematics
-</strong>
-
-</div>
-
-
-<div class="about-detail">
-
-<small>Location</small>
-
-<strong>
-Gandhinagar, India
-</strong>
-
-</div>
-
+    <div class="about-detail">
+        <small>Institution</small>
+        <strong>Indian Institute of Technology Gandhinagar</strong>
+    </div>
 
 </div>
 
