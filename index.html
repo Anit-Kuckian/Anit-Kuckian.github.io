@@ -11,7 +11,7 @@
 
 <meta
     name="description"
-    content="Academic website of Anit Kuckian, Sabarmati Bridge Fellow at IIT Gandhinagar. Research interests include finite fields and applications, algebraic coding theory, commutative algebra, affine algebraic geometry, and computational algebra."
+    content="Academic website of Anit Kuckian, Sabarmati Bridge Fellow at IIT Gandhinagar. Research interests include finite fields and applications, coding theory, commutative algebra, and algebraic number theory."
 >
 
 <meta name="author" content="Anit Kuckian">
@@ -61,12 +61,10 @@
 
   "knowsAbout": [
     "Finite Fields and Applications",
-    "Algebra",
-    "Algebraic Coding Theory",
+    "Coding Theory",
     "Commutative Algebra",
-    "Affine Algebraic Geometry",
-    "Computational Algebra"
-  ]
+    "Algebraic Number Theory"
+]
 }
 </script>
 
@@ -1175,61 +1173,73 @@ section {
    RESEARCH
 ========================================================= */
 
+/* Compact mathematical research-interest cards */
+#about { padding-bottom: 48px; }
+
+#research {
+    padding-top: 38px;
+    padding-bottom: 60px;
+}
+
+#research .section-heading { margin-bottom: 22px; }
+
+#research .section-heading h2 {
+    font-size: clamp(28px, 3vw, 36px);
+    margin-bottom: 0;
+}
+
 .research-list {
-
-    border-top:
-        1px solid
-        var(--border);
-
-}
-
-
-.research-row {
-
     display: grid;
-
-    grid-template-columns:
-        minmax(210px,.7fr)
-        1.3fr;
-
-    gap: 30px;
-
-    padding:
-        22px 0;
-
-    border-bottom:
-        1px solid
-        var(--border);
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 900px;
 }
 
+#research .research-row {
+    display: grid;
+    grid-template-columns: 66px minmax(0,1fr);
+    align-items: center;
+    gap: 14px;
+    min-height: 82px;
+    padding: 15px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.research-symbol {
+    color: var(--accent-dark);
+    font-family: "Cambria Math", "STIX Two Math", "DejaVu Serif", Georgia, serif;
+    font-size: 27px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.research-symbol sub {
+    font-size: .65em;
+    vertical-align: -.25em;
+}
 
 .research-row h3 {
-
     margin: 0;
-
-    color:
-        var(--heading);
-
-    font-family:
-        var(--serif);
-
-    font-size: 19px;
-
-    font-weight: 400;
-
+    color: var(--heading);
+    font-family: var(--sans);
+    font-size: clamp(15px, 1.3vw, 17px);
+    font-weight: 600;
+    line-height: 1.4;
 }
 
-
-.research-row p {
-
-    margin: 0;
-
-    color:
-        var(--muted);
-
-    font-size: 14px;
-
+@media (max-width: 680px) {
+    #about { padding-bottom: 30px; }
+    #research { padding-top: 30px; padding-bottom: 42px; }
+    .research-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    #research .research-row {
+        grid-template-columns: 58px minmax(0,1fr);
+        gap: 12px;
+        min-height: 66px;
+        padding: 12px 15px;
+    }
 }
 
 
@@ -2143,7 +2153,6 @@ html[data-theme="dark"] .hero-poly { stroke-opacity:.36; fill-opacity:.09; }
 .hero .button-ghost:hover { color:var(--hero-ink); background:rgba(128,160,185,.13); }
 html[data-theme="dark"] .hero .button-primary { background:#9bd3e9; color:#102b3e; }
 html[data-theme="dark"] .hero .button-primary:hover { background:#b8e2f2; color:#102b3e; }
-.research-row { grid-template-columns:1fr; padding:18px 0; }
 @media(max-width:680px) {
     .hero h1 { font-size:clamp(38px,9vw,53px); }
     .hero-geometry { opacity:.65; }
@@ -2530,7 +2539,7 @@ A little about me
 
 
 <p class="about-text">
-I am a PhD student in Mathematics at the Indian Institute of Technology Gandhinagar. My research interests include finite fields and their applications, coding theory, commutative algebra, and computational algebra.
+I am a PhD student in Mathematics at the Indian Institute of Technology Gandhinagar. My research interests include finite fields and their applications, coding theory, commutative algebra, and algebraic number theory.
 </p>
 
 <p class="about-text">
@@ -2575,80 +2584,29 @@ I particularly enjoy working with finite fields, where the elements are finite b
 ========================================================= -->
 
 <section id="research">
-
-
-<div class="content">
-
-
-<div class="section-heading reveal">
-
-
-<div class="eyebrow">
-Research
-</div>
-
-
-<h2>
-Research interests
-</h2>
-
-
-<p>
-The main themes I currently think about.
-</p>
-
-
-</div>
-
-
-<div class="research-list">
-
-
-<div class="research-row reveal">
-
-<h3>
-Finite Fields and Applications
-</h3>
-
-</div>
-
-
-<div class="research-row reveal">
-
-<h3>
-Coding Theory
-</h3>
-
-</div>
-
-
-<div class="research-row reveal">
-
-<h3>
-Commutative Algebra
-</h3>
-
-</div>
-
-
-
-
-
-<div class="research-row reveal">
-
-<h3>
-Computational Algebra
-</h3>
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
+    <div class="content">
+        <div class="section-heading reveal">
+            <h2>Research interests</h2>
+        </div>
+        <div class="research-list">
+        <div class="research-row reveal">
+            <span class="research-symbol" aria-hidden="true">𝔽<sub>q</sub></span>
+            <h3>Finite Fields and Applications</h3>
+        </div>
+        <div class="research-row reveal">
+            <span class="research-symbol" aria-hidden="true">𝒞</span>
+            <h3>Coding Theory</h3>
+        </div>
+        <div class="research-row reveal">
+            <span class="research-symbol" aria-hidden="true"><i>R</i></span>
+            <h3>Commutative Algebra</h3>
+        </div>
+        <div class="research-row reveal">
+            <span class="research-symbol" aria-hidden="true">ℚ(<i>α</i>)</span>
+            <h3>Algebraic Number Theory</h3>
+        </div>
+        </div>
+    </div>
 </section>
 
 
